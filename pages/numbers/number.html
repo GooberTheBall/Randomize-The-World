@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randomize The World - RND Number Generator</title>
+
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../stylecode.js"></script>
+</head>
+<body>
+    <div class="main">
+        <h1>RND Number Generator</h1>
+
+        <br>
+
+        <div class="about">
+            <span>
+                Generates a random integer number from -10^10 to 10^10.
+                <br>
+                Can set a specific maximum and minimum number.
+            </span>
+        </div>
+
+        <hr>
+
+        <div class="main-func">
+            <h1 id="generated_num">0</h1>
+            <button id="generate_btn">Generate</button>
+
+            <hr id="invis">
+
+            <label for="rMin">Minimum</label>
+            <br>
+            <input type="number" id="rMin" value="0" step="1">
+
+            <hr id="invis">
+
+            <label for="rMax">Maximum</label>
+            <br>
+            <input type="number" id="rMax" value="0" step="1">
+        </div>
+
+
+        <script>
+            function rand53() {
+                const a = new Uint32Array(2);
+                crypto.getRandomValues(a);
+                return (a[0] >>> 11) * 4294967296 + a[1];
+            }
+
+            function randint_minmax(min, max) {
+                // trunc basically removes any fractional digits
+                min = Math.trunc(Number(min));
+                max = Math.trunc(Number(max));
+                if (!Number.isFinite(min) || !Number.isFinite(max)) throw new RangeError("Invalid bound");
+                if (max < min) [min, max] = [max, min];
+
+                const range = max - min + 1;
+
+                const MAX = 9007199254740992; // 2^53
+                const limit = MAX - (MAX % range);
+                let x;
+                do { x = rand53(); } while (x >= limit);
+                return min + (x % range);
+            }
+
+            function randint_default() {
+                return randint_minmax(-10000000000, 10000000000);
+            }
+
+            function readBound(input) {
+                const v = Number(input.value);
+                return Number.isFinite(v) ? Math.trunc(v) : null;
+            }
+
+            const gen_num = document.getElementById("generated_num");
+            const gen_btn = document.getElementById("generate_btn");
+            const max_input = document.getElementById("rMax");
+            const min_input = document.getElementById("rMin");
+
+            gen_btn.addEventListener('click', () => {
+                const min = readBound(min_input);
+                const max = readBound(max_input);
+
+                if (min === null || max === null) {
+                    gen_num.textContent = "Invalid input";
+                    return;
+                }
+                if (min === 0 && max === 0) {
+                    gen_num.textContent = randint_default();
+                    return;
+                }
+                try {
+                    gen_num.textContent = randint_minmax(min, max);
+                } catch (e) {
+                    gen_num.textContent = e.message;
+                }
+            })
+
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randomize The World - RND 8-bit Binary Number Generator</title>
+
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../stylecode.js"></script>
+</head>
+<body>
+    <div class="main">
+        <h1>RND 8-bit Binary Number Generator</h1>
+
+        <br>
+        <div class="about">
+            <span>
+                Generates a random 8-bit binary number.
+            </span>
+        </div>
+
+        <hr>
+
+        <div class="main-func">
+            <h1 id="generated_num">00000000</h1>
+            <button id="generate_btn">Generate</button>
+        </div>
+
+
+        <script>
+            
+            const gen_num = document.getElementById("generated_num");
+            const gen_btn = document.getElementById("generate_btn");
+
+            function randomNum() {
+                return Math.floor(Math.random() * Math.floor(2));
+            }
+
+            function generateRandomBinary() {
+                let binary = "";
+                for(let i = 0; i < 8; ++i) {
+                    binary += randomNum();
+                }
+                return binary;
+            }
+
+
+            gen_btn.addEventListener('click', () => {
+                gen_num.textContent = generateRandomBinary();
+            })
+
+        </script>
+    </div>
+</body>
+</html>

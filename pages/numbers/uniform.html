@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randomize The World - RND Uniform Number Generator</title>
+
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../stylecode.js"></script>
+</head>
+<body>
+    <div class="main">
+        <h1>RND Uniform Number Generator</h1>
+
+        <br>
+        
+        <div class="about">
+            <span>
+                A uniform number generator that generates a number from 0 to 1 with decimals
+                <br>
+                Go to <a href="number.html">Random Number Generator</a> for a generic random number generator.
+            </span>
+        </div>
+        <hr>
+
+        <div class="main-func">
+            <h1 id="generated_num">0</h1>
+            <button id="generate_btn">Generate</button>
+        </div>
+
+        <script>
+            const gen_num = document.getElementById("generated_num");
+            const gen_btn = document.getElementById("generate_btn");
+            gen_btn.addEventListener('click', () => {
+                gen_num.textContent = Math.random();
+            })
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randomize The World - RND Adjective Generator</title>
+
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../stylecode.js"></script>
+</head>
+<body>
+    <div class="main">
+        <h1>RND Uniform Number Generator</h1>
+
+        <br>
+        
+        <div class="about">
+            <span>
+                Generates a random adjective from <a href="https://gist.github.com/hugsy/8910dc78d208e40de42deb29e62df913">Hugsy's english-adjectives.txt Github Gist</a>
+            </span>
+        </div>
+        <hr>
+
+        <div class="main-func">
+            <h1 id="generated_word">____</h1>
+            <button id="generate_btn">Generate</button>
+        </div>
+
+        <script>
+            const gen_word = document.getElementById("generated_word");
+            const gen_btn = document.getElementById("generate_btn");
+
+            // fetch all of the words right as the page is ready
+            var lines;
+            let is_fetched = false;
+
+            async function fetchthegoddamnwords() {
+                let all_adjectives = fetch("https://gist.githubusercontent.com/hugsy/8910dc78d208e40de42deb29e62df913/raw/eec99c5597a73f6a9240cab26965a8609fa0f6ea/english-adjectives.txt").then(r=>r.text()).then(text => {
+                    lines = text.split("\n");
+                }).then( () => {
+                    console.log("fetched!!");
+                    is_fetched = true;
+                })
+            }
+
+            function sleep(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+
+            async function setthegoddamntext() {
+                while (true) {
+                    await sleep(100);
+                    if (is_fetched == true) {
+                        console.log("YAY")
+                        gen_word.textContent = lines[randint(0, lines.length)];
+                        break
+                    }
+                }
+            }
+
+            fetchthegoddamnwords();
+            setthegoddamntext();
+
+            function randint(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            };
+
+            gen_btn.addEventListener('click', () => {
+                gen_word.textContent = lines[randint(0, lines.length)];
+            })
+        </script>
+    </div>
+</body>
+</html>
